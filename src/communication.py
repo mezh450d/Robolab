@@ -11,6 +11,15 @@ from queue import Queue
 if all(platform.mac_ver()):
     from OpenSSL import SSL
 
+def happy_tone(self):
+    # import statements bitte oben bei den anderen einfügen
+    import ev3dev.ev3 as ev3
+    import time
+    ev3.Sound.set_volume(50)
+    ev3.Sound.tone(523, 500)
+    ev3.Sound.tone(831, 1000)
+    time.sleep(1)
+
 class Communication:
     """
     Class to hold the MQTT client communication
